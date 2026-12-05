@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-first: #4c1d95;
+  --color-second: #a855f7;
+  --color-third: #fae8ff;
+  --color-fourth: #a21caf;
+  --color-text-light: #fafafa;
+  --text-xs: .8125rem;
+  --text-2xs: .625rem;
+
+  --text-md: .9375rem;
+}
+
+@utility grid-cols-1a {
+  grid-template-columns: minmax(0, auto);
+}
+
+@utility grid-cols-4a {
+  grid-template-columns: repeat(4, minmax(0, auto));
+}
+
+html {
+  scrollbar-color: #4c1d9550 #fafafa;
+  scrollbar-width: thin;
+}
+
+body {
+  @apply bg-neutral-50 text-neutral-900 selection:bg-first selection:text-text-light;
+}
+
+:focus-visible {
+  outline: 2px solid #4c1d95;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
